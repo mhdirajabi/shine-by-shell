@@ -38,8 +38,12 @@ export function Navbar({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <div className="brand-emblem" aria-hidden="true">
-              <Sparkles size={22} />
+            <div className="brand-emblem">
+              <img
+                src="images/logo-official.png"
+                alt="لوگوی رسمی Shine by Shell"
+                className="brand-logo-img"
+              />
             </div>
             <div className="brand-name">
               <span className="brand-name-en">Shine by Shell</span>

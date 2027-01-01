@@ -119,7 +119,11 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
             <div className="footer-col">
               <div className="brand-lockup" style={{ marginBottom: '0.8rem' }}>
                 <div className="brand-emblem">
-                  <Sparkles size={20} />
+                  <img
+                    src="images/logo-official.png"
+                    alt="لوگوی رسمی Shine by Shell"
+                    className="brand-logo-img"
+                  />
                 </div>
                 <div className="brand-name">
                   <span className="brand-name-en">Shine by Shell</span>
