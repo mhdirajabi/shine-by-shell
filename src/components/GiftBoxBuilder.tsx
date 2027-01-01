@@ -1,4 +1,4 @@
-import { Check, Gift, Heart, Sparkles } from 'lucide-react';
+import { Check, Gift } from 'lucide-react';
 import { useState } from 'react';
 import { GIFT_BOX_STYLES, PRODUCTS } from '../data/products';
 import { CartItem } from '../types';
@@ -59,21 +59,16 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
   };
 
   return (
-    <section id="gift-studio" className="section">
+    <section id="gift-studio" className="section section-charcoal">
       <div className="container">
         <div className="gift-studio-card">
-          <div className="section-head" style={{ marginBottom: '0.5rem' }}>
-            <div>
-              <div className="section-kicker">
-                <Gift size={15} />
-                <span>استودیو ساخت باکس هدیه</span>
-              </div>
-              <h2 className="section-title">باکس هدیه اختصاصی خودت رو بساز!</h2>
-              <p className="section-subtitle">
-                رنگ باکس، محصولات داخلش و متن کارت تبریک رو انتخاب کن — برای ۳ محصول یا بیشتر، ۱۰٪
-                تخفیف هدیه می‌گیری
-              </p>
-            </div>
+          <div style={{ borderBottom: 'var(--rule-butter)', paddingBottom: '20px' }}>
+            <div className="section-kicker">فصل سوم / استودیو ساخت هدیه</div>
+            <h2 className="campaign-display-title">باکس هدیه اختصاصی خودت را بساز</h2>
+            <p className="section-subtitle">
+              مدل جعبه، ۲ تا ۵ محصول داخل آن و متن کارت پستال را انتخاب کن — با انتخاب ۳ محصول یا
+              بیشتر، ۱۰٪ تخفیف خودکار روی کل باکس می‌گیری.
+            </p>
           </div>
 
           <div className="gift-studio-grid">
@@ -81,7 +76,7 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
               <div className="studio-step">
                 <h3 className="studio-step-title">
                   <span className="step-num">۱</span>
-                  انتخاب مدل و رنگ باکس هدیه
+                  <span>انتخاب مدل و رنگ باکس هدیه</span>
                 </h3>
                 <div className="box-style-grid">
                   {GIFT_BOX_STYLES.map((box) => (
@@ -89,7 +84,6 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
                       key={box.id}
                       type="button"
                       className={`box-style-option ${selectedBoxId === box.id ? 'selected' : ''}`}
-                      style={{ background: box.gradient }}
                       onClick={() => setSelectedBoxId(box.id)}
                     >
                       <strong>{box.name}</strong>
@@ -103,7 +97,9 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
               <div className="studio-step">
                 <h3 className="studio-step-title">
                   <span className="step-num">۲</span>
-                  انتخاب محصولات داخل باکس ({toPersianDigits(selectedProducts.length)} از ۵)
+                  <span>
+                    انتخاب محصولات داخل باکس ({toPersianDigits(selectedProducts.length)} از ۵)
+                  </span>
                 </h3>
                 <div className="gift-items-picker">
                   {eligibleProducts.map((item) => {
@@ -122,17 +118,17 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
                         </div>
                         <span
                           style={{
-                            width: 24,
-                            height: 24,
-                            borderRadius: '50%',
+                            width: 22,
+                            height: 22,
                             display: 'grid',
                             placeItems: 'center',
-                            background: isPicked ? 'var(--lilac-500)' : 'var(--bg-soft-pink)',
-                            color: isPicked ? '#fff' : 'var(--pink-500)',
+                            border: 'var(--rule-butter)',
+                            background: isPicked ? 'var(--color-desert-butter)' : 'transparent',
+                            color: isPicked ? 'var(--color-void)' : 'var(--color-desert-butter)',
                             flexShrink: 0,
                           }}
                         >
-                          {isPicked ? <Check size={14} /> : '+'}
+                          {isPicked ? <Check size={13} /> : '+'}
                         </span>
                       </button>
                     );
@@ -143,13 +139,13 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
               <div className="studio-step" style={{ marginBottom: 0 }}>
                 <h3 className="studio-step-title">
                   <span className="step-num">۳</span>
-                  متن کارت پستال اختصاصی (رایگان)
+                  <span>متن کارت پستال اختصاصی (رایگان)</span>
                 </h3>
                 <textarea
                   className="gift-note-input"
                   value={giftNote}
                   onChange={(e) => setGiftNote(e.target.value)}
-                  placeholder="پیام عاشقانه یا تبریک خودت رو اینجا بنویس تا با خط زیبا روی کارت پاستلی چاپ بشه..."
+                  placeholder="پیام عاشقانه یا تبریک خودت را اینجا بنویس تا با خط زیبا روی کارت چاپ شود..."
                   maxLength={200}
                 />
               </div>
@@ -157,12 +153,19 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
 
             <aside className="studio-summary">
               <div className="summary-preview-img">
-                <img src="images/prod-giftbox.jpg" alt="پیش‌نمایش باکس هدیه Shine by Shell" />
+                <img src="images/prod-giftbox.jpg" alt="پیش‌نمایش باکس هدیه شاین بای شل" />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
-                <Sparkles size={16} color="var(--pink-500)" />
-                <strong>خلاصه باکس هدیه شما</strong>
+              <div
+                style={{
+                  fontFamily: 'var(--font-gaisyr)',
+                  fontSize: '18px',
+                  fontWeight: 700,
+                  color: 'var(--color-desert-butter)',
+                  marginBottom: '8px',
+                }}
+              >
+                خلاصه باکس هدیه شما
               </div>
 
               <ul className="summary-list">
@@ -181,26 +184,21 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
               {giftNote.trim() && (
                 <div
                   style={{
-                    background: 'var(--bg-soft-pink)',
-                    borderRadius: '14px',
-                    padding: '0.7rem 0.85rem',
-                    fontSize: '0.8rem',
-                    color: 'var(--text-primary)',
-                    marginBottom: '0.75rem',
-                    border: '1px dashed var(--pink-300)',
+                    background: 'var(--color-ink)',
+                    padding: '10px 12px',
+                    fontSize: '12px',
+                    color: 'var(--color-white)',
+                    marginBottom: '12px',
+                    border: 'var(--rule-butter-dim)',
                   }}
                 >
                   <div
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      color: 'var(--pink-600)',
+                      color: 'var(--color-desert-butter)',
                       fontWeight: 700,
-                      marginBottom: '0.2rem',
+                      marginBottom: '4px',
                     }}
                   >
-                    <Heart size={13} fill="currentColor" />
                     متن کارت پستال:
                   </div>
                   «{giftNote.trim()}»
@@ -214,10 +212,10 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontSize: '0.84rem',
-                    color: 'var(--pink-600)',
+                    fontSize: '12px',
+                    color: 'var(--color-desert-butter)',
                     fontWeight: 700,
-                    marginBottom: '0.45rem',
+                    marginBottom: '8px',
                   }}
                 >
                   <span>تخفیف ساخت باکس (۱۰٪)</span>
@@ -227,20 +225,22 @@ export function GiftBoxBuilder({ onAddCustomBox }: GiftBoxBuilderProps) {
 
               <div className="summary-total">
                 <span>جمع نهایی باکس</span>
-                <span style={{ color: 'var(--lilac-600)' }}>{formatPrice(finalPrice)}</span>
+                <span style={{ color: 'var(--color-desert-butter)' }}>{formatPrice(finalPrice)}</span>
               </div>
 
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn-pill-filled"
                 style={{ width: '100%' }}
                 disabled={selectedProducts.length < 2}
                 onClick={handleAddBox}
               >
-                <Gift size={18} />
-                {selectedProducts.length < 2
-                  ? 'حداقل ۲ محصول انتخاب کن'
-                  : 'افزودن باکس هدیه به سبد خرید'}
+                <Gift size={15} />
+                <span>
+                  {selectedProducts.length < 2
+                    ? 'حداقل ۲ محصول انتخاب کن'
+                    : 'افزودن باکس هدیه به سبد خرید'}
+                </span>
               </button>
             </aside>
           </div>

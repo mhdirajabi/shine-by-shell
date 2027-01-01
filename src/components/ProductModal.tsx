@@ -49,14 +49,16 @@ export function ProductModal({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginBottom: '1rem',
+            marginBottom: '16px',
+            paddingBottom: '12px',
+            borderBottom: 'var(--rule-butter-dim)',
           }}
         >
-          <span className="en-script" style={{ color: 'var(--lilac-600)', fontWeight: 600 }}>
+          <span style={{ color: 'var(--color-desert-butter)', fontSize: '12px', fontWeight: 700 }}>
             {product.subtitle}
           </span>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="بستن">
-            <X size={18} />
+          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="بستن">
+            <X size={16} />
           </button>
         </div>
 
@@ -66,28 +68,36 @@ export function ProductModal({
           </div>
 
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-              {product.badge && (
-                <span className={`badge badge-${product.badgeType ?? 'pink'}`}>{product.badge}</span>
-              )}
-              <span className="rating-pill" style={{ fontSize: '0.84rem' }}>
-                <Star size={14} fill="currentColor" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+              {product.badge && <span className="badge">{product.badge}</span>}
+              <span className="rating-pill" style={{ fontSize: '12px' }}>
+                <Star size={13} fill="currentColor" />
                 {toPersianDigits(product.rating.toFixed(1))} ({toPersianDigits(product.reviewsCount)}{' '}
                 دیدگاه)
               </span>
             </div>
 
-            <h2 style={{ margin: '0 0 0.65rem', fontSize: '1.45rem' }}>{product.name}</h2>
-            <p style={{ margin: '0 0 1rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+            <h2
+              style={{
+                margin: '0 0 10px',
+                fontFamily: 'var(--font-gaisyr)',
+                fontSize: '24px',
+                color: 'var(--color-desert-butter)',
+              }}
+            >
+              {product.name}
+            </h2>
+            <p style={{ margin: '0 0 16px', color: 'var(--color-ash)', fontSize: '13px', lineHeight: 1.7 }}>
               {product.fullDesc}
             </p>
 
             {product.variants && (
-              <div style={{ marginBottom: '1.1rem' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                  انتخاب رنگ: <span style={{ color: 'var(--pink-600)' }}>{selectedVariant}</span>
+              <div style={{ marginBottom: '16px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '8px', color: 'var(--color-white)' }}>
+                  انتخاب رنگ:{' '}
+                  <span style={{ color: 'var(--color-desert-butter)' }}>{selectedVariant}</span>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {product.variants.map((variant) => (
                     <button
                       key={variant.name}
@@ -97,7 +107,7 @@ export function ProductModal({
                     >
                       <span
                         className="swatch-dot"
-                        style={{ backgroundColor: variant.colorHex, width: 14, height: 14 }}
+                        style={{ backgroundColor: variant.colorHex, width: 12, height: 12 }}
                       />
                       {variant.name}
                     </button>
@@ -110,17 +120,17 @@ export function ProductModal({
               style={{
                 listStyle: 'none',
                 padding: 0,
-                margin: '0 0 1.25rem',
+                margin: '0 0 20px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.45rem',
-                fontSize: '0.86rem',
-                color: 'var(--text-secondary)',
+                gap: '8px',
+                fontSize: '12px',
+                color: 'var(--color-white)',
               }}
             >
               {product.highlights.map((h) => (
-                <li key={h} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Check size={15} color="var(--pink-500)" />
+                <li key={h} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={14} color="var(--color-desert-butter)" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -131,43 +141,43 @@ export function ProductModal({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '1rem',
-                paddingTop: '1rem',
-                borderTop: '1px solid var(--border-soft)',
+                gap: '16px',
+                paddingTop: '16px',
+                borderTop: 'var(--rule-butter-dim)',
               }}
             >
               <div className="price-block">
                 {product.originalPrice && (
                   <span className="price-original">{formatPrice(product.originalPrice)}</span>
                 )}
-                <span className="price-current" style={{ fontSize: '1.2rem' }}>
+                <span className="price-current" style={{ fontSize: '18px', color: 'var(--color-desert-butter)' }}>
                   {formatPrice(product.price)}
                 </span>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.55rem' }}>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="icon-close-btn"
                   onClick={() => onToggleWishlist(product.id)}
                   aria-label="علاقه‌مندی"
                   style={{
-                    color: isWished ? 'var(--pink-600)' : undefined,
-                    background: isWished ? 'var(--pink-100)' : undefined,
+                    backgroundColor: isWished ? 'var(--color-desert-butter)' : 'transparent',
+                    color: isWished ? 'var(--color-void)' : 'var(--color-desert-butter)',
                   }}
                 >
-                  <Heart size={18} fill={isWished ? 'currentColor' : 'none'} />
+                  <Heart size={15} fill={isWished ? 'currentColor' : 'none'} />
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn-pill-filled"
                   onClick={() => {
                     onAddToCart(product, selectedVariant);
                     onClose();
                   }}
                 >
-                  <ShoppingBag size={18} />
-                  افزودن به سبد خرید
+                  <ShoppingBag size={14} />
+                  <span>افزودن به سبد خرید</span>
                 </button>
               </div>
             </div>

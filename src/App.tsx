@@ -254,7 +254,7 @@ export default function App() {
 
       {toastMsg && (
         <div className="toast-pill" role="status" aria-live="polite">
-          <Sparkles size={16} color="#f6a6cb" />
+          <Sparkles size={15} color="#f5e78d" />
           <span>{toastMsg}</span>
         </div>
       )}

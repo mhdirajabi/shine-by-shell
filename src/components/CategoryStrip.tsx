@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { CategoryId } from '../types';
 
@@ -15,15 +15,20 @@ export function CategoryStrip({ activeCategory, onSelectCategory }: CategoryStri
       <div className="container">
         <div className="section-head">
           <div>
-            <div className="section-kicker">
-              <Sparkles size={15} />
-              <span>دسته‌بندی‌های محبوب</span>
-            </div>
-            <h2 className="section-title">دنیای صورتی و یاسی مراقبت و زیبایی</h2>
+            <div className="section-kicker">فصل اول / دسته‌بندی‌ها</div>
+            <h2 className="section-title">مجموعه‌های منتخب شاین بای شل</h2>
             <p className="section-subtitle">
-              دسته‌بندی مورد نظرت رو انتخاب کن تا محصولات منتخبش رو ببینی
+              دسته‌بندی دلخواهت را انتخاب کن تا محصولات اختصاصی آن را ببینی
             </p>
           </div>
+          <button
+            type="button"
+            className="editorial-link"
+            onClick={() => onSelectCategory('all')}
+          >
+            <span>مشاهده همه کلکسیون</span>
+            <ArrowLeft size={15} />
+          </button>
         </div>
 
         <div className="category-grid">
@@ -37,8 +42,10 @@ export function CategoryStrip({ activeCategory, onSelectCategory }: CategoryStri
               <div className="category-thumb">
                 <img src={cat.image} alt={cat.label} loading="lazy" />
               </div>
-              <h3>{cat.label}</h3>
-              <p>{cat.description}</p>
+              <div className="category-caption">
+                <h3>{cat.label}</h3>
+                <p>{cat.description}</p>
+              </div>
             </button>
           ))}
         </div>

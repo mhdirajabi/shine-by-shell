@@ -1,5 +1,3 @@
-import { Gift, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-
 interface HeroProps {
   onShopNow: () => void;
   onBuildGiftBox: () => void;
@@ -8,68 +6,52 @@ interface HeroProps {
 export function Hero({ onShopNow, onBuildGiftBox }: HeroProps) {
   return (
     <section id="top" className="hero-section">
-      <div className="container">
-        <div className="hero-card">
-          <div className="hero-content">
-            <div className="hero-pill">
-              <Sparkles size={15} />
-              <span>کلکسیون پاستلی و مراقبتی شاین بای شل</span>
-            </div>
+      <div className="hero-bg-media" aria-hidden="true">
+        <img
+          src="images/hero-banner.jpg"
+          alt="مجموعه لوازم آرایشی، مراقبت پوست و صدف مرواریدی شاین بای شل"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
+        />
+      </div>
 
-            <h1 className="hero-title">
-              درخشش لطیف هر روز با{' '}
-              <span className="accent-grad">زیبایی، مراقبت و هدیه‌های خاص</span>
+      <div className="container hero-inner">
+        <div className="hero-oversized-brand">
+          <span>شاین بای شل</span>
+          <span className="hero-issue-tag">کلکسیون منتخب زیبایی و مراقبت</span>
+        </div>
+
+        <div className="hero-bottom-grid">
+          <div>
+            <h1 className="hero-display-title">
+              درخشش لطیف هر روز با مراقبت پوست، آرایش و هدیه‌های خاص
             </h1>
-
             <p className="hero-desc">
-              از لوازم آرایشی و سرم‌های پوست شیشه‌ای تا پک‌های مراقبتی آماده، اکسسوری‌های مرواریدی و
-              باکس‌های هدیه اختصاصی؛ همه‌چیز با عشق و ظرافت برای لحظه‌های درخشان تو.
+              از روغن‌های لب مرواریدی و سرم‌های تخصصی پوست شیشه‌ای تا پک‌های مراقبتی آماده،
+              اکسسوری‌های ظریف و باکس‌های هدیه اختصاصی؛ انتخاب‌شده برای سلیقه‌های دقیق در سراسر
+              ایران.
             </p>
-
             <div className="hero-actions">
-              <button type="button" className="btn btn-primary" onClick={onShopNow}>
-                <Sparkles size={18} />
-                مشاهده محصولات
+              <button type="button" className="btn-pill-filled" onClick={onShopNow}>
+                مشاهده فروشگاه
               </button>
-              <button type="button" className="btn btn-secondary" onClick={onBuildGiftBox}>
-                <Gift size={18} />
+              <button type="button" className="btn-pill-outline" onClick={onBuildGiftBox}>
                 ساخت باکس هدیه اختصاصی
               </button>
             </div>
-
-            <div className="hero-trust">
-              <div className="trust-item">
-                <ShieldCheck size={18} />
-                <span>تضمین اصالت ۱۰۰٪ کالا</span>
-              </div>
-              <div className="trust-item">
-                <Gift size={18} />
-                <span>بسته‌بندی هدیه با روبان ساتن</span>
-              </div>
-              <div className="trust-item">
-                <Truck size={18} />
-                <span>ارسال سریع به سراسر ایران</span>
-              </div>
-            </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-image-frame">
-              <img
-                src="images/hero-banner.jpg"
-                alt="مجموعه لوازم آرایشی، مراقبت پوست و صدف مرواریدی Shine by Shell"
-                {...({ fetchpriority: 'high' } as Record<string, string>)}
-              />
+          <div className="hero-editorial-notes">
+            <div className="hero-note-row">
+              <span>۰۱ / اصالت کالا</span>
+              <span>تضمین ۱۰۰٪ اورجینال و تاریخ معتبر</span>
             </div>
-
-            <div className="hero-floating-card">
-              <div className="floating-icon">
-                <Gift size={20} />
-              </div>
-              <div className="floating-text">
-                <strong>باکس هدیه با کارت پیام اختصاصی</strong>
-                <span>انتخاب رنگ باکس صورتی یا یاسی به سلیقه خودت</span>
-              </div>
+            <div className="hero-note-row">
+              <span>۰۲ / بسته‌بندی هدیه</span>
+              <span>روبان ساتن و کارت پیام اختصاصی رایگان</span>
+            </div>
+            <div className="hero-note-row">
+              <span>۰۳ / ارسال سراسری</span>
+              <span>ارسال سریع و ایمن به تمامی شهرهای ایران</span>
             </div>
           </div>
         </div>
