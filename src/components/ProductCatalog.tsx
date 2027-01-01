@@ -1,4 +1,4 @@
-import { Heart, ShoppingBag, Star } from 'lucide-react';
+import { Heart, ShoppingBag, Sparkles, Star } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { CategoryId, Product } from '../types';
 import { calcDiscountPercent, formatPrice, toPersianDigits } from '../utils/format';
@@ -37,14 +37,17 @@ export function ProductCatalog({
       <div className="container">
         <div className="section-head">
           <div>
-            <div className="section-kicker">فصل دوم / فروشگاه</div>
-            <h2 className="section-title">محصولات زیبایی، مراقبت و اکسسوری</h2>
+            <div className="section-kicker">
+              <Sparkles size={15} />
+              <span>فروشگاه شاین بای شل</span>
+            </div>
+            <h2 className="section-title">محصولات منتخب زیبایی و مراقبت</h2>
             <p className="section-subtitle">
-              انتخاب‌شده برای پوست‌های حساس، روتین‌های روزانه و هدیه‌های ماندگار
+              انتخاب‌شده با وسواس برای پوست‌های حساس، سلیقه‌های لطیف و هدیه‌های ماندگار
             </p>
           </div>
           {searchQuery.trim() && (
-            <button type="button" className="editorial-link" onClick={onClearSearch}>
+            <button type="button" className="btn btn-soft" onClick={onClearSearch}>
               پاک کردن جستجو: «{searchQuery}»
             </button>
           )}
@@ -83,17 +86,18 @@ export function ProductCatalog({
           <div
             style={{
               textAlign: 'center',
-              padding: '48px 16px',
-              background: 'var(--color-charcoal)',
-              border: 'var(--rule-butter)',
+              padding: '3rem 1rem',
+              background: '#fff',
+              borderRadius: '24px',
+              border: '1px solid var(--border-soft)',
             }}
           >
-            <p style={{ margin: '0 0 16px', color: 'var(--color-ash)' }}>
+            <p style={{ margin: '0 0 1rem', color: 'var(--text-secondary)' }}>
               محصولی با این مشخصات پیدا نشد.
             </p>
             <button
               type="button"
-              className="btn-pill-filled"
+              className="btn btn-primary"
               onClick={() => {
                 onSelectCategory('all');
                 onClearSearch();
@@ -114,7 +118,11 @@ export function ProductCatalog({
                     <img src={product.image} alt={product.name} loading="lazy" />
 
                     <div className="product-badges">
-                      {product.badge && <span className="badge">{product.badge}</span>}
+                      {product.badge && (
+                        <span className={`badge badge-${product.badgeType ?? 'pink'}`}>
+                          {product.badge}
+                        </span>
+                      )}
                       {discount && (
                         <span className="badge badge-discount">
                           {toPersianDigits(discount)}٪ تخفیف
@@ -131,15 +139,15 @@ export function ProductCatalog({
                       }}
                       aria-label={isWished ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
                     >
-                      <Heart size={15} fill={isWished ? 'currentColor' : 'none'} />
+                      <Heart size={17} fill={isWished ? 'currentColor' : 'none'} />
                     </button>
                   </div>
 
                   <div className="product-body">
                     <div className="product-meta-row">
-                      <span>{product.subtitle}</span>
+                      <span className="en-script">{product.subtitle}</span>
                       <span className="rating-pill">
-                        <Star size={12} fill="currentColor" />
+                        <Star size={13} fill="currentColor" />
                         {toPersianDigits(product.rating.toFixed(1))}
                       </span>
                     </div>
@@ -174,11 +182,11 @@ export function ProductCatalog({
 
                       <button
                         type="button"
-                        className="btn-add-bag"
+                        className="add-mini-btn"
                         onClick={() => onQuickAdd(product)}
                       >
-                        <ShoppingBag size={13} />
-                        <span>افزودن به سبد</span>
+                        <ShoppingBag size={15} />
+                        افزودن
                       </button>
                     </div>
                   </div>

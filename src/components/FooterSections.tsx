@@ -1,4 +1,4 @@
-import { Instagram, Mail, Phone, Star } from 'lucide-react';
+import { Gift, Heart, Instagram, Mail, Phone, ShieldCheck, Sparkles, Star, Truck } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { TESTIMONIALS } from '../data/products';
 
@@ -14,7 +14,7 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
     e.preventDefault();
     if (!email.trim()) return;
     setEmail('');
-    onNotify('عضویت شما در باشگاه زیبایی شاین بای شل ثبت شد. کد تخفیف SHELL10 فعال است ✦');
+    onNotify('به کلاب زیبایی شاین بای شل خوش اومدی! کد تخفیف SHELL10 برات فعاله ✨');
   };
 
   return (
@@ -23,24 +23,32 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
         <div className="container">
           <div className="features-grid">
             <div className="feature-card">
-              <span className="feature-index">۰۱</span>
+              <div className="feature-icon">
+                <ShieldCheck size={24} />
+              </div>
               <h3>اصالت و سلامت کالا</h3>
               <p>تمامی محصولات آرایشی و مراقبت پوست اورجینال و دارای تاریخ انقضای معتبر هستند.</p>
             </div>
             <div className="feature-card">
-              <span className="feature-index">۰۲</span>
-              <h3>بسته‌بندی هدیه اختصاصی</h3>
+              <div className="feature-icon">
+                <Gift size={24} />
+              </div>
+              <h3>بسته‌بندی هدیه رویایی</h3>
               <p>همه سفارش‌ها با کاغذ پوستی معطر، روبان ساتن و کارت پیام اختصاصی ارسال می‌شوند.</p>
             </div>
             <div className="feature-card">
-              <span className="feature-index">۰۳</span>
+              <div className="feature-icon">
+                <Sparkles size={24} />
+              </div>
               <h3>مشاوره روتین پوستی</h3>
-              <p>انتخاب دقیق پک‌های مراقبتی متناسب با نوع پوست خشک، چرب یا حساس.</p>
+              <p>انتخاب هوشمندانه پک‌های مراقبتی متناسب با نوع پوست خشک، چرب یا حساس.</p>
             </div>
             <div className="feature-card">
-              <span className="feature-index">۰۴</span>
-              <h3>ارسال سریع سراسری</h3>
-              <p>بسته‌بندی ایمن و ضدضربه همراه با ارسال سریع به تمامی شهرهای ایران.</p>
+              <div className="feature-icon">
+                <Truck size={24} />
+              </div>
+              <h3>ارسال سریع و ایمن</h3>
+              <p>بسته‌بندی ضدضربه و ارسال فوری به سراسر ایران با امکان پیگیری آنلاین.</p>
             </div>
           </div>
         </div>
@@ -50,7 +58,10 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-kicker">فصل چهارم / تجربه همراهان</div>
+              <div className="section-kicker">
+                <Heart size={15} />
+                <span>تجربه همراهان ما</span>
+              </div>
               <h2 className="section-title">نظرات مشتریان شاین بای شل</h2>
             </div>
           </div>
@@ -58,19 +69,17 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
           <div className="testimonials-grid">
             {TESTIMONIALS.map((t) => (
               <article key={t.id} className="testimonial-card">
-                <div>
-                  <div className="testimonial-stars" aria-label="امتیاز ۵ از ۵">
-                    {Array.from({ length: t.rating }).map((_, idx) => (
-                      <Star key={idx} size={13} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="testimonial-text">«{t.text}»</p>
+                <div className="testimonial-stars" aria-label="امتیاز ۵ از ۵">
+                  {Array.from({ length: t.rating }).map((_, idx) => (
+                    <Star key={idx} size={15} fill="currentColor" />
+                  ))}
                 </div>
+                <p className="testimonial-text">«{t.text}»</p>
                 <div className="testimonial-author">
-                  <strong style={{ color: 'var(--color-white)' }}>
+                  <strong>
                     {t.name} — {t.city}
                   </strong>
-                  <span style={{ color: 'var(--color-desert-butter)' }}>{t.item}</span>
+                  <span style={{ color: 'var(--pink-600)' }}>{t.item}</span>
                 </div>
               </article>
             ))}
@@ -81,19 +90,11 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
       <div className="container">
         <div className="newsletter-banner">
           <div>
-            <div className="section-kicker">باشگاه مشتریان</div>
-            <h2
-              style={{
-                margin: '0 0 8px',
-                fontFamily: 'var(--font-gaisyr)',
-                fontSize: '26px',
-                color: 'var(--color-desert-butter)',
-              }}
-            >
-              عضویت در خبرنامه شاین بای شل
+            <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.45rem' }}>
+              عضویت در کلاب زیبایی <span className="en-script">Shine by Shell</span>
             </h2>
-            <p style={{ margin: 0, color: 'var(--color-ash)', fontSize: '13px' }}>
-              از جدیدترین پک‌های مراقبتی، تخفیف‌های فصلی و کلکسیون‌های محدود زودتر از همه باخبر شو.
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+              از جدیدترین پک‌های مراقبتی، تخفیف‌های فصلی و کلکسیون‌های محدود زودتر باخبر شو.
             </p>
           </div>
           <form className="newsletter-form" onSubmit={handleSubscribe}>
@@ -105,7 +106,7 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
               placeholder="ایمیل خود را وارد کنید..."
               aria-label="ایمیل برای عضویت در خبرنامه"
             />
-            <button type="submit" className="btn-pill-filled">
+            <button type="submit" className="btn btn-primary">
               عضویت رایگان
             </button>
           </form>
@@ -116,12 +117,18 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
         <div className="container">
           <div className="footer-grid">
             <div className="footer-col">
-              <div style={{ marginBottom: '12px' }}>
-                <span className="brand-wordmark">شاین بای شل</span>
+              <div className="brand-lockup" style={{ marginBottom: '0.8rem' }}>
+                <div className="brand-emblem">
+                  <Sparkles size={20} />
+                </div>
+                <div className="brand-name">
+                  <span className="brand-name-en">Shine by Shell</span>
+                  <span className="brand-name-fa">زیبایی لطیف، مراقبت با عشق</span>
+                </div>
               </div>
-              <p style={{ fontSize: '13px', color: 'var(--color-ash)', margin: 0 }}>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', margin: 0 }}>
                 فروشگاه تخصصی لوازم آرایشی، مراقبت پوست، پک‌های مراقبتی، اکسسوری‌های مرواریدی و
-                باکس‌های هدیه اختصاصی برای مشتریان داخل ایران.
+                باکس‌های هدیه اختصاصی با تم صورتی و یاسی.
               </p>
             </div>
 
@@ -173,16 +180,16 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
             <div className="footer-col">
               <h4>ارتباط با ما</h4>
               <ul>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Instagram size={14} color="var(--color-desert-butter)" />
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <Instagram size={16} color="var(--pink-500)" />
                   <span dir="ltr">@shinebyshell.shop</span>
                 </li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Phone size={14} color="var(--color-desert-butter)" />
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <Phone size={16} color="var(--lilac-500)" />
                   <span>۰۲۱-۸۸۰۰۱۲۳۴</span>
                 </li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Mail size={14} color="var(--color-desert-butter)" />
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <Mail size={16} color="var(--pink-500)" />
                   <span dir="ltr">hello@shinebyshell.ir</span>
                 </li>
               </ul>
@@ -190,9 +197,10 @@ export function FooterSections({ onSelectCategory, onNotify }: FooterSectionsPro
           </div>
 
           <div className="footer-bottom">
-            <span>© ۱۴۰۵ تمامی حقوق برای فروشگاه شاین بای شل محفوظ است.</span>
-            <span style={{ color: 'var(--color-desert-butter)' }}>
-              زیبایی، مراقبت و هدیه‌های خاص ✦
+            <span>© ۲۰۲۵ تمامی حقوق برای فروشگاه Shine by Shell محفوظ است.</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              ساخته‌شده با <Heart size={14} color="var(--pink-500)" fill="currentColor" /> برای درخشش
+              تو
             </span>
           </div>
         </div>

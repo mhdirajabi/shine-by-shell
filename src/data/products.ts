@@ -13,42 +13,42 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'all',
     label: 'همه محصولات',
     description: 'کلکسیون کامل شاین بای شل',
-    accent: '#f5e78d',
+    accent: '#E56B9F',
   },
   {
     id: 'makeup',
     label: 'لوازم آرایشی',
-    description: 'درخشش لطیف و رنگ‌های مخملی',
+    description: 'درخشش لطیف و رنگ‌های پاستلی',
     image: 'images/prod-makeup.jpg',
-    accent: '#f5e78d',
+    accent: '#F28BB8',
   },
   {
     id: 'skincare',
     label: 'مراقبت پوست',
     description: 'آبرسانی عمیق و پوست شیشه‌ای',
     image: 'images/prod-skincare.jpg',
-    accent: '#f5e78d',
+    accent: '#B895F0',
   },
   {
     id: 'carepacks',
     label: 'پک‌های مراقبتی',
     description: 'روتین‌های کامل با تخفیف ویژه',
     image: 'images/prod-carepack.jpg',
-    accent: '#f5e78d',
+    accent: '#D98CE0',
   },
   {
     id: 'accessories',
     label: 'اکسسوری',
     description: 'جزئیات مرواریدی و ساتن ظریف',
     image: 'images/prod-accessories.jpg',
-    accent: '#f5e78d',
+    accent: '#E7B4C9',
   },
   {
     id: 'giftboxes',
     label: 'باکس هدیه',
     description: 'سورپرایزهای آماده با روبان ساتن',
     image: 'images/prod-giftbox.jpg',
-    accent: '#f5e78d',
+    accent: '#9B72DF',
   },
 ];
 
@@ -56,7 +56,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'lip-oil-pearl',
     name: 'روغن لب درخشان مرواریدی',
-    subtitle: 'درخشش شیشه‌ای و تغذیه‌کننده',
+    subtitle: 'Pearl Glow Lip Oil',
     category: 'makeup',
     price: 485000,
     originalPrice: 560000,
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     highlights: [
       'آبرسانی ۲۴ ساعته بدون حس سنگینی و چسبندگی',
       'دارای رایحه ملایم وانیل و گلبرگ رز',
-      'فرمولاسیون گیاهی و فاقد تست حیوانی',
+      'فرمولاسیون وگان و فاقد تست حیوانی',
     ],
     variants: [
       { name: 'صورتی شکوفه', colorHex: '#F7A9C8' },
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'velvet-cloud-blush',
     name: 'رژگونه مایع مخملی رُز کلود',
-    subtitle: 'بافت کرمی با پخش یکدست',
+    subtitle: 'Velvet Cloud Liquid Blush',
     category: 'makeup',
     price: 540000,
     rating: 4.8,
@@ -111,7 +111,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'hyaluronic-pearl-serum',
     name: 'سرم آبرسان هیالورونیک و مروارید',
-    subtitle: 'سرم تخصصی پوست شیشه‌ای',
+    subtitle: 'Pearl Dew Hyaluronic Serum',
     category: 'skincare',
     price: 790000,
     originalPrice: 890000,
@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'cloud-lavender-cream',
     name: 'کرم آبرسان ابری لاوندر',
-    subtitle: 'ژل‌کرم ترمیم‌کننده سد پوستی',
+    subtitle: 'Cloud Lavender Gel-Cream',
     category: 'skincare',
     price: 680000,
     rating: 4.9,
@@ -154,7 +154,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'glass-skin-pack',
     name: 'پک کامل روتین پوست شیشه‌ای',
-    subtitle: 'مجموعه ۴ تکه مراقبتی کامل',
+    subtitle: 'Glass Skin Ritual Pack',
     category: 'carepacks',
     price: 1890000,
     originalPrice: 2280000,
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     image: 'images/prod-carepack.jpg',
     shortDesc: 'شامل سرم هیالورونیک، کرم ابری لاوندر، میست گلاب و ۳ عدد ماسک ورقه‌ای.',
     fullDesc:
-      'یک روتین کامل و هماهنگ برای داشتن پوستی شفاف، آبرسانی‌شده و شاداب. تمام محصولات این پک در یک کیف لوازم آرایشی اختصاصی تقدیم می‌شود.',
+      'یک روتین کامل و هماهنگ برای داشتن پوستی شفاف، آبرسانی‌شده و شاداب. تمام محصولات این پک در یک کیف لوازم آرایشی پاستلی تقدیم می‌شود.',
     highlights: [
       'شامل ۴ محصول اصلی + کیف پارچه‌ای هدیه',
       'صرفه‌جویی ۳۹۰ هزار تومانی نسبت به خرید تکی',
@@ -176,7 +176,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'lilac-spa-pack',
     name: 'پک اسپا و آرامش شبانه یاسی',
-    subtitle: 'روتین استراحت و مراقبت شب',
+    subtitle: 'Lilac Night Self-Care Set',
     category: 'carepacks',
     price: 1580000,
     originalPrice: 1850000,
@@ -198,7 +198,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'shell-claw-clip',
     name: 'کلیپس موی صدفی مرواریدی',
-    subtitle: 'اکسسوری دست‌ساز صدفی',
+    subtitle: 'Iridescent Shell Hair Clip',
     category: 'accessories',
     price: 265000,
     rating: 4.8,
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'satin-pearl-set',
     name: 'ست کش موی ساتن و دستبند مروارید',
-    subtitle: 'ست دو تکه ساتن و مروارید',
+    subtitle: 'Lilac Satin & Pearl Duo',
     category: 'accessories',
     price: 390000,
     originalPrice: 450000,
@@ -234,11 +234,11 @@ export const PRODUCTS: Product[] = [
     image: 'images/prod-accessories.jpg',
     shortDesc: 'دو عدد اسکرانچی ساتن ابریشمی ضد موخوره به همراه دستبند زنجیری مروارید.',
     fullDesc:
-      'اسکرانچی‌های ساتن لطیف از شکستن و وز شدن مو جلوگیری می‌کنند و در کنار دستبند ظریف مروارید آب شیرین، استایلی شیک و ظریف می‌سازند.',
+      'اسکرانچی‌های ساتن لطیف از شکستن و وز شدن مو جلوگیری می‌کنند و در کنار دستبند ظریف مروارید آب شیرین، استایلی دخترانه و شیک می‌سازند.',
     highlights: [
       'پارچه ساتن درجه یک با درخشش ملایم',
       'دستبند استیل رنگ ثابت با مروارید پرورشی',
-      'ارسال در کیسه مخملی اختصاصی',
+      'ارسال در کیسه مخملی پاستلی',
     ],
     inStock: true,
     isGiftBoxEligible: true,
@@ -246,17 +246,17 @@ export const PRODUCTS: Product[] = [
   {
     id: 'rose-glow-mist',
     name: 'میست آبرسان گلاب و شکوفه گیلاس',
-    subtitle: 'اسپری طراوت و فیکس آرایش',
+    subtitle: 'Rose Blossom Glow Mist',
     category: 'skincare',
     price: 420000,
     rating: 4.7,
     reviewsCount: 68,
     image: 'images/prod-skincare.jpg',
-    shortDesc: 'اسپری فوق‌العاده ریز برای طراوت فوری پوست در طول روز و فیکس ملایم آرایش.',
+    shortDesc: 'اسپری فوق‌العاده ریز برای طراوت فوری پوست در طول روز و فیکس ملایم میکاپ.',
     fullDesc:
       'با پاشش ابری بسیار ظریف، در هر لحظه از روز پوست را خنک، شاداب و درخشان می‌کند. غنی‌شده با عصاره گل رز دمشقی و شکوفه گیلاس.',
     highlights: [
-      'پاشش فوق‌العاده ریز بدون خراب کردن آرایش',
+      'پاشش میکرومیست بدون خراب کردن آرایش',
       'کاهش فوری حس کشیدگی و خستگی پوست',
       'حجم ۱۰۰ میلی‌لیتر — مناسب حمل در کیف',
     ],
@@ -265,8 +265,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'lavender-eye-palette',
-    name: 'پالت سایه ۹ رنگ لاوندر دریم',
-    subtitle: 'ترکیب مات مخملی و شاین صدفی',
+    name: 'پالت سایه پاستلی لاوندر دریم',
+    subtitle: 'Lavender Dream 9-Shade Palette',
     category: 'makeup',
     price: 695000,
     originalPrice: 780000,
@@ -275,7 +275,7 @@ export const PRODUCTS: Product[] = [
     badge: 'کلکسیون محدود',
     badgeType: 'lilac',
     image: 'images/prod-makeup.jpg',
-    shortDesc: '۹ رنگ مات و شاین در طیف صورتی، یاسی، شامپاینی و مرواریدی.',
+    shortDesc: '۹ رنگ مات و شاین پاستلی در طیف صورتی، یاسی، شامپاینی و مرواریدی.',
     fullDesc:
       'پالتی رویایی برای آرایش‌های ملایم روزانه و میکاپ‌های درخشان مجلسی. شاین‌های این پالت بافت کرمی دارند و بدون ریزش زیر چشم می‌نشینند.',
     highlights: [
@@ -289,7 +289,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'pink-dream-giftbox',
     name: 'باکس هدیه رویایی صورتی',
-    subtitle: 'باکس هدیه آماده با کارت پیام',
+    subtitle: 'Pink Dream Signature Box',
     category: 'giftboxes',
     price: 1650000,
     originalPrice: 1920000,
@@ -311,7 +311,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'lilac-pearl-giftbox',
     name: 'باکس سورپرایز یاسی صدفی',
-    subtitle: 'مجموعه هدیه لوکس و اختصاصی',
+    subtitle: 'Lilac Pearl Luxury Box',
     category: 'giftboxes',
     price: 2150000,
     originalPrice: 2490000,
@@ -322,9 +322,9 @@ export const PRODUCTS: Product[] = [
     image: 'images/prod-giftbox.jpg',
     shortDesc: 'سرم هیالورونیک، کرم ابری، ست ساتن و مروارید، روغن لب و کارت تبریک اختصاصی.',
     fullDesc:
-      'کامل‌ترین باکس هدیه شاین بای شل برای تولد، سالگرد و مناسبت‌های خاص. ترکیبی از محبوب‌ترین محصولات مراقبت پوست و اکسسوری‌های مرواریدی در جعبه‌ای شکیل.',
+      'کامل‌ترین باکس هدیه شاین بای شل برای تولد، سالگرد و مناسبت‌های خاص. ترکیبی از محبوب‌ترین محصولات مراقبت پوست و اکسسوری‌های مرواریدی در جعبه‌ای یاسی‌رنگ.',
     highlights: [
-      'جعبه هاردباکس مگنتی با روبان ساتن',
+      'جعبه هاردباکس یاسی با قفل مگنتی و روبان',
       'چاپ اختصاصی پیام عاشقانه یا تبریک شما',
       'ارسال ویژه با بسته‌بندی ایمن و ضدضربه',
     ],
@@ -338,24 +338,24 @@ export const GIFT_BOX_STYLES: GiftBoxStyle[] = [
     name: 'باکس مخملی صورتی پاستلی',
     subtitle: 'با روبان ساتن صورتی و پوشال صدفی',
     price: 185000,
-    gradient: '#111111',
-    accent: '#f5e78d',
+    gradient: 'linear-gradient(135deg, #FFD6E8 0%, #FFF0F6 100%)',
+    accent: '#E56B9F',
   },
   {
     id: 'box-lilac-pearl',
     name: 'باکس هاردباکس یاسی صدفی',
     subtitle: 'با روبان ارگانزا یاسی و تزیین مروارید',
     price: 210000,
-    gradient: '#111111',
-    accent: '#f5e78d',
+    gradient: 'linear-gradient(135deg, #E7D6FF 0%, #F7F1FF 100%)',
+    accent: '#9B72DF',
   },
   {
     id: 'box-dream-duo',
-    name: 'باکس دو رنگ ویژه با شمع معطر',
+    name: 'باکس دو رنگ صورتی و یاسی VIP',
     subtitle: 'همراه با شمع مینی معطر و کارت پستال طلاکوب',
     price: 260000,
-    gradient: '#111111',
-    accent: '#f5e78d',
+    gradient: 'linear-gradient(135deg, #FFD6E8 0%, #E7D6FF 100%)',
+    accent: '#C06CD6',
   },
 ];
 
@@ -365,7 +365,7 @@ export const TESTIMONIALS = [
     name: 'نگار م.',
     city: 'تهران',
     item: 'باکس هدیه رویایی صورتی',
-    text: 'بسته‌بندیش اون‌قدر لطیف و خوشبو بود که واقعاً دلم نمی‌اومد بازش کنم! روغن لب مرواریدی هم فوق‌العاده سبک و درخشش عالی‌ای داره.',
+    text: 'بسته‌بندیش اون‌قدر لطیف و خوشبو بود که واقعاً دلم نمی‌اومد بازش کنم! روغن لب مرواریدی هم فوق‌العاده سبک و شاینش عالیه.',
     rating: 5,
   },
   {
@@ -373,7 +373,7 @@ export const TESTIMONIALS = [
     name: 'سارا ک.',
     city: 'اصفهان',
     item: 'پک روتین پوست شیشه‌ای',
-    text: 'بعد از دو هفته استفاده از سرم هیالورونیک و کرم ابری لاوندر، پوستم کاملاً نرم و شفاف شده. ارسال هم خیلی سریع و منظم بود.',
+    text: 'بعد از دو هفته استفاده از سرم هیالورونیک و کرم ابری لاوندر، پوستم کاملاً نرم و شفاف شده. ارسال هم خیلی سریع بود.',
     rating: 5,
   },
   {
@@ -381,7 +381,7 @@ export const TESTIMONIALS = [
     name: 'پریا ر.',
     city: 'شیراز',
     item: 'باکس هدیه اختصاصی',
-    text: 'امکان ساخت باکس هدیه و نوشتن متن روی کارت پستال بی‌نظیر بود! برای تولد دوستم سفارش دادم و واقعاً عاشقش شد.',
+    text: 'امکان ساخت باکس هدیه و نوشتن متن روی کارت پستال بی‌نظیر بود! برای تولد دوستم سفارش دادم و عاشقش شد.',
     rating: 5,
   },
 ];

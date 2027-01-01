@@ -1,4 +1,4 @@
-import { CheckCircle2, Gift, X } from 'lucide-react';
+import { CheckCircle2, Gift, Sparkles, X } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { formatPrice, toPersianDigits } from '../utils/format';
 
@@ -59,57 +59,51 @@ export function CheckoutModal({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginBottom: '16px',
-            paddingBottom: '12px',
-            borderBottom: 'var(--rule-butter-dim)',
+            marginBottom: '1rem',
           }}
         >
-          <h2
-            style={{
-              margin: 0,
-              fontFamily: 'var(--font-gaisyr)',
-              fontSize: '20px',
-              color: 'var(--color-desert-butter)',
-            }}
-          >
-            {orderCode ? 'سفارش شما با موفقیت ثبت شد' : 'تکمیل اطلاعات ارسال'}
-          </h2>
-          <button type="button" className="icon-close-btn" onClick={handleCloseReset} aria-label="بستن">
-            <X size={16} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <Sparkles size={19} color="var(--pink-500)" />
+            <h2 style={{ margin: 0, fontSize: '1.15rem' }}>
+              {orderCode ? 'سفارش شما ثبت شد!' : 'تکمیل اطلاعات ارسال'}
+            </h2>
+          </div>
+          <button type="button" className="icon-btn" onClick={handleCloseReset} aria-label="بستن">
+            <X size={18} />
           </button>
         </div>
 
         {orderCode ? (
-          <div style={{ textAlign: 'center', padding: '24px 8px' }}>
-            <CheckCircle2 size={48} color="var(--color-desert-butter)" style={{ margin: '0 auto 12px' }} />
-            <h3 style={{ margin: '0 0 8px', color: 'var(--color-white)' }}>
-              سپاس از خرید شما، {fullName || 'عزیز'}
-            </h3>
-            <p style={{ color: 'var(--color-ash)', fontSize: '13px', marginBottom: '20px' }}>
-              سفارش شما با بسته‌بندی اختصاصی در حال آماده‌سازی است. کد پیگیری سفارش:
+          <div style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
+            <CheckCircle2 size={56} color="var(--lilac-500)" style={{ margin: '0 auto 0.85rem' }} />
+            <h3 style={{ margin: '0 0 0.5rem' }}>ممنون از خریدت، {fullName || 'عزیز'}!</h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
+              سفارشت با عشق و بسته‌بندی پاستلی در حال آماده‌سازی است. کد پیگیری شما:
             </p>
             <div
               style={{
                 display: 'inline-block',
-                padding: '10px 24px',
-                border: 'var(--rule-butter)',
-                color: 'var(--color-desert-butter)',
-                fontWeight: 700,
+                padding: '0.6rem 1.4rem',
+                borderRadius: '999px',
+                background: 'var(--bg-soft-lilac)',
+                color: 'var(--lilac-600)',
+                fontWeight: 800,
+                letterSpacing: '0.06em',
                 direction: 'ltr',
-                marginBottom: '24px',
+                marginBottom: '1.5rem',
               }}
             >
               {toPersianDigits(orderCode)}
             </div>
             <div>
-              <button type="button" className="btn-pill-filled" onClick={handleCloseReset}>
+              <button type="button" className="btn btn-primary" onClick={handleCloseReset}>
                 بازگشت به فروشگاه
               </button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <div className="form-grid" style={{ marginBottom: '16px' }}>
+            <div className="form-grid" style={{ marginBottom: '1rem' }}>
               <div className="form-field">
                 <label htmlFor="chk-name">نام و نام خانوادگی</label>
                 <input
@@ -158,12 +152,12 @@ export function CheckoutModal({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '10px 12px',
-                border: 'var(--rule-butter-dim)',
-                background: 'var(--color-ink)',
-                marginBottom: '16px',
-                fontSize: '12px',
+                gap: '0.55rem',
+                padding: '0.75rem 0.9rem',
+                borderRadius: '14px',
+                background: 'var(--bg-soft-pink)',
+                marginBottom: '1.1rem',
+                fontSize: '0.86rem',
                 cursor: 'pointer',
               }}
             >
@@ -172,8 +166,8 @@ export function CheckoutModal({
                 checked={giftWrap}
                 onChange={(e) => setGiftWrap(e.target.checked)}
               />
-              <Gift size={14} color="var(--color-desert-butter)" />
-              <span>بسته‌بندی هدیه اختصاصی با روبان ساتن و کارت پیام (رایگان)</span>
+              <Gift size={16} color="var(--pink-600)" />
+              <span>بسته‌بندی هدیه صورتی/یاسی با روبان ساتن (رایگان)</span>
             </label>
 
             <div
@@ -181,18 +175,18 @@ export function CheckoutModal({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                padding: '12px 0',
-                borderTop: 'var(--rule-butter-dim)',
-                marginBottom: '16px',
+                padding: '0.85rem 0',
+                borderTop: '1px solid var(--border-soft)',
+                marginBottom: '1rem',
               }}
             >
-              <span style={{ color: 'var(--color-ash)', fontSize: '13px' }}>مبلغ نهایی سفارش:</span>
-              <strong style={{ fontSize: '17px', color: 'var(--color-desert-butter)' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>مبلغ نهایی سفارش:</span>
+              <strong style={{ fontSize: '1.1rem', color: 'var(--lilac-600)' }}>
                 {formatPrice(totalAmount)}
               </strong>
             </div>
 
-            <button type="submit" className="btn-pill-filled" style={{ width: '100%' }}>
+            <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
               تایید و ثبت نهایی سفارش
             </button>
           </form>

@@ -64,21 +64,14 @@ export function CartDrawer({
     >
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShoppingBag size={18} color="var(--color-desert-butter)" />
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: 'var(--font-gaisyr)',
-                fontSize: '20px',
-                color: 'var(--color-desert-butter)',
-              }}
-            >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <ShoppingBag size={20} color="var(--pink-600)" />
+            <h2 style={{ margin: 0, fontSize: '1.1rem' }}>
               سبد خرید ({toPersianDigits(items.reduce((s, i) => s + i.quantity, 0))})
             </h2>
           </div>
-          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="بستن سبد خرید">
-            <X size={16} />
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="بستن سبد خرید">
+            <X size={18} />
           </button>
         </div>
 
@@ -86,12 +79,13 @@ export function CartDrawer({
           {items.length > 0 && (
             <div className="free-ship-bar">
               {remainingForFreeShip === 0 ? (
-                <strong style={{ color: 'var(--color-desert-butter)' }}>
-                  ارسال سفارش شما کاملاً رایگان شد ✦
+                <strong style={{ color: 'var(--lilac-600)' }}>
+                  تبریک! ارسال سفارش شما کاملاً رایگان شد ✨
                 </strong>
               ) : (
-                <span style={{ color: 'var(--color-white)' }}>
-                  فقط <strong style={{ color: 'var(--color-desert-butter)' }}>{formatPrice(remainingForFreeShip)}</strong> تا ارسال رایگان فاصله دارید.
+                <span>
+                  فقط <strong>{formatPrice(remainingForFreeShip)}</strong> تا ارسال رایگان فاصله
+                  دارید!
                 </span>
               )}
               <div className="progress-track">
@@ -101,10 +95,10 @@ export function CartDrawer({
           )}
 
           {items.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '48px 16px', color: 'var(--color-ash)' }}>
-              <ShoppingBag size={40} color="var(--color-desert-butter)" style={{ margin: '0 auto 12px' }} />
-              <p style={{ margin: '0 0 16px' }}>سبد خرید شما هنوز خالی است.</p>
-              <button type="button" className="btn-pill-filled" onClick={onClose}>
+            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-secondary)' }}>
+              <ShoppingBag size={44} color="var(--pink-300)" style={{ margin: '0 auto 0.75rem' }} />
+              <p style={{ margin: '0 0 1rem' }}>سبد خریدت هنوز خالیه!</p>
+              <button type="button" className="btn btn-primary" onClick={onClose}>
                 شروع خرید
               </button>
             </div>
@@ -118,12 +112,10 @@ export function CartDrawer({
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'flex-start',
-                      gap: '8px',
+                      gap: '0.5rem',
                     }}
                   >
-                    <strong style={{ fontSize: '13px', color: 'var(--color-white)' }}>
-                      {item.name}
-                    </strong>
+                    <strong style={{ fontSize: '0.9rem' }}>{item.name}</strong>
                     <button
                       type="button"
                       onClick={() => onRemoveItem(item.id)}
@@ -131,16 +123,16 @@ export function CartDrawer({
                       style={{
                         border: 'none',
                         background: 'transparent',
-                        color: 'var(--color-ash)',
+                        color: 'var(--text-muted)',
                         padding: 2,
                       }}
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={15} />
                     </button>
                   </div>
 
                   {item.variant && (
-                    <div style={{ fontSize: '11px', color: 'var(--color-ash)', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
                       رنگ: {item.variant}
                     </div>
                   )}
@@ -148,27 +140,27 @@ export function CartDrawer({
                   {item.isCustomGiftBox && item.customBoxDetails && (
                     <div
                       style={{
-                        fontSize: '11px',
-                        color: 'var(--color-desert-butter)',
-                        background: 'var(--color-ink)',
-                        border: 'var(--rule-butter-dim)',
-                        padding: '6px 8px',
-                        marginTop: '6px',
+                        fontSize: '0.75rem',
+                        color: 'var(--lilac-600)',
+                        background: 'var(--bg-soft-lilac)',
+                        borderRadius: '10px',
+                        padding: '0.4rem 0.6rem',
+                        marginTop: '0.35rem',
                       }}
                     >
                       <div
                         style={{
                           display: 'flex',
                           alignItems: 'flex-start',
-                          gap: '6px',
+                          gap: '0.4rem',
                           fontWeight: 700,
                         }}
                       >
-                        <Gift size={12} style={{ flexShrink: 0, marginTop: '2px' }} />
+                        <Gift size={13} style={{ flexShrink: 0, marginTop: '3px' }} />
                         <span>محتویات: {item.customBoxDetails.items.join('، ')}</span>
                       </div>
                       {item.customBoxDetails.note && (
-                        <div style={{ marginTop: '4px', color: 'var(--color-ash)' }}>
+                        <div style={{ marginTop: '0.2rem', color: 'var(--text-secondary)' }}>
                           کارت: «{item.customBoxDetails.note}»
                         </div>
                       )}
@@ -180,10 +172,10 @@ export function CartDrawer({
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      marginTop: '10px',
+                      marginTop: '0.6rem',
                     }}
                   >
-                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--color-white)' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>
                       {formatPrice(item.price * item.quantity)}
                     </span>
 
@@ -193,9 +185,9 @@ export function CartDrawer({
                         onClick={() => onUpdateQty(item.id, 1)}
                         aria-label="افزایش تعداد"
                       >
-                        <Plus size={13} />
+                        <Plus size={14} />
                       </button>
-                      <span style={{ fontSize: '12px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>
                         {toPersianDigits(item.quantity)}
                       </span>
                       <button
@@ -203,7 +195,7 @@ export function CartDrawer({
                         onClick={() => onUpdateQty(item.id, -1)}
                         aria-label="کاهش تعداد"
                       >
-                        <Minus size={13} />
+                        <Minus size={14} />
                       </button>
                     </div>
                   </div>
@@ -215,7 +207,7 @@ export function CartDrawer({
 
         {items.length > 0 && (
           <div className="drawer-footer">
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', gap: '0.45rem', marginBottom: '0.5rem' }}>
               <input
                 type="text"
                 value={promoCode}
@@ -223,42 +215,41 @@ export function CartDrawer({
                 placeholder="کد تخفیف (مثلاً SHELL10)"
                 style={{
                   flex: 1,
-                  padding: '8px 10px',
-                  borderRadius: '0px',
-                  border: 'var(--rule-butter-dim)',
-                  fontSize: '12px',
-                  background: 'var(--color-ink)',
-                  color: 'var(--color-white)',
+                  padding: '0.52rem 0.8rem',
+                  borderRadius: '12px',
+                  border: '1px solid var(--border-soft)',
+                  fontSize: '0.83rem',
+                  background: '#fff',
                 }}
               />
-              <button type="button" className="nav-control-btn" onClick={handleApplyPromo}>
-                <Tag size={13} />
-                <span>اعمال</span>
+              <button type="button" className="btn btn-soft" onClick={handleApplyPromo}>
+                <Tag size={14} />
+                اعمال
               </button>
             </div>
             {promoError && (
-              <div style={{ fontSize: '11px', color: 'var(--color-desert-butter)', marginBottom: '8px' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--pink-600)', marginBottom: '0.5rem' }}>
                 {promoError}
               </div>
             )}
             {promoApplied && (
-              <div style={{ fontSize: '11px', color: 'var(--color-desert-butter)', marginBottom: '8px', fontWeight: 700 }}>
-                کد تخفیف ۱۰٪ با موفقیت اعمال شد.
+              <div style={{ fontSize: '0.78rem', color: 'var(--lilac-600)', marginBottom: '0.5rem', fontWeight: 600 }}>
+                کد تخفیف ۱۰٪ با موفقیت اعمال شد!
               </div>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', marginBottom: '14px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-ash)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.85rem', marginBottom: '0.85rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
                 <span>جمع محصولات</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
               {promoDiscount > 0 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-desert-butter)', fontWeight: 700 }}>
-                  <span>تخفیف کد ویژه</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--pink-600)', fontWeight: 600 }}>
+                  <span>تخفیف کد SHELL10</span>
                   <span>- {formatPrice(promoDiscount)}</span>
                 </div>
               )}
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-ash)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
                 <span>هزینه ارسال</span>
                 <span>{shippingCost === 0 ? 'رایگان' : formatPrice(shippingCost)}</span>
               </div>
@@ -266,21 +257,20 @@ export function CartDrawer({
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  fontWeight: 700,
-                  fontSize: '15px',
-                  paddingTop: '10px',
-                  borderTop: 'var(--rule-butter-dim)',
-                  color: 'var(--color-white)',
+                  fontWeight: 800,
+                  fontSize: '1.02rem',
+                  paddingTop: '0.45rem',
+                  borderTop: '1px solid var(--border-soft)',
                 }}
               >
                 <span>مبلغ قابل پرداخت</span>
-                <span style={{ color: 'var(--color-desert-butter)' }}>{formatPrice(grandTotal)}</span>
+                <span style={{ color: 'var(--lilac-600)' }}>{formatPrice(grandTotal)}</span>
               </div>
             </div>
 
             <button
               type="button"
-              className="btn-pill-filled"
+              className="btn btn-primary"
               style={{ width: '100%' }}
               onClick={() => onCheckout(promoApplied, grandTotal)}
             >

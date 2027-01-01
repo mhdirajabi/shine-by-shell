@@ -1,4 +1,4 @@
-import { Heart, Search, ShoppingBag } from 'lucide-react';
+import { Heart, Search, ShoppingBag, Sparkles } from 'lucide-react';
 import { toPersianDigits } from '../utils/format';
 
 interface NavbarProps {
@@ -11,13 +11,6 @@ interface NavbarProps {
   onNavigateSection: (id: string) => void;
 }
 
-const MARQUEE_MESSAGES = [
-  'ارسال رایگان برای سفارش‌های بالای ۱,۵۰۰,۰۰۰ تومان در سراسر ایران',
-  'بسته‌بندی هدیه رایگان با روبان ساتن و کارت پیام اختصاصی',
-  '۱۰٪ تخفیف اولین خرید با کد SHELL10',
-  'تضمین اصالت ۱۰۰٪ تمامی محصولات آرایشی و مراقبت پوست',
-];
-
 export function Navbar({
   searchQuery,
   onSearchChange,
@@ -29,17 +22,10 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <>
-      <div className="announcement-marquee" aria-label="اطلاعیه‌های فروشگاه">
-        <div className="announcement-track">
-          {[...MARQUEE_MESSAGES, ...MARQUEE_MESSAGES].map((msg, idx) => (
-            <span key={idx} className="announcement-item">
-              <span>{msg}</span>
-              <span className="announcement-sep" aria-hidden="true">
-                ✦
-              </span>
-            </span>
-          ))}
-        </div>
+      <div className="announcement-bar">
+        <Sparkles size={15} />
+        <span>ارسال رایگان برای سفارش‌های بالای ۱,۵۰۰,۰۰۰ تومان + بسته‌بندی هدیه رایگان با کد</span>
+        <span className="announcement-code">SHELL10</span>
       </div>
 
       <header className="site-header">
@@ -52,8 +38,13 @@ export function Navbar({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <span className="brand-wordmark">شاین بای شل</span>
-            <span className="brand-tagline">زیبایی، مراقبت پوست و باکس هدیه</span>
+            <div className="brand-emblem" aria-hidden="true">
+              <Sparkles size={22} />
+            </div>
+            <div className="brand-name">
+              <span className="brand-name-en">Shine by Shell</span>
+              <span className="brand-name-fa">زیبایی، مراقبت پوست و باکس هدیه</span>
+            </div>
           </a>
 
           <nav className="header-nav" aria-label="منوی اصلی">
@@ -73,7 +64,7 @@ export function Navbar({
 
           <div className="header-actions">
             <div className="search-box">
-              <Search size={14} className="search-icon" />
+              <Search size={16} className="search-icon" />
               <input
                 type="search"
                 value={searchQuery}
@@ -85,28 +76,26 @@ export function Navbar({
 
             <button
               type="button"
-              className="nav-control-btn"
+              className="icon-btn"
               onClick={onOpenWishlist}
               aria-label="لیست علاقه‌مندی‌ها"
               title="علاقه‌مندی‌ها"
             >
-              <Heart size={14} />
-              <span>علاقه‌مندی</span>
+              <Heart size={19} />
               {wishlistCount > 0 && (
-                <span className="nav-count">({toPersianDigits(wishlistCount)})</span>
+                <span className="icon-badge">{toPersianDigits(wishlistCount)}</span>
               )}
             </button>
 
             <button
               type="button"
-              className="nav-control-btn"
+              className="icon-btn"
               onClick={onOpenCart}
               aria-label="سبد خرید"
               title="سبد خرید"
             >
-              <ShoppingBag size={14} />
-              <span>سبد خرید</span>
-              {cartCount > 0 && <span className="nav-count">({toPersianDigits(cartCount)})</span>}
+              <ShoppingBag size={19} />
+              {cartCount > 0 && <span className="icon-badge">{toPersianDigits(cartCount)}</span>}
             </button>
           </div>
         </div>
